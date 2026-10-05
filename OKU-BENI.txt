@@ -1,0 +1,8 @@
+KURULUM
+1) Tüm dosyaları aynı klasörde tutun. (İsterseniz kendi logonuzu "logo.png" adıyla bu klasöre koyun.)
+2) Sadece denemek için index.html dosyasına çift tıklayın (kurulum teklifi çıkmaz).
+3) Uygulama gibi yüklemek için klasörü bir https adresine yükleyin (Netlify Drop, GitHub Pages, Cloudflare Pages vb. ücretsiz).
+   - Android Chrome: menü > "Uygulamayı yükle" / "Ana ekrana ekle"
+   - iPhone Safari: Paylaş > "Ana Ekrana Ekle"
+   - Bilgisayar Chrome/Edge: adres çubuğundaki yükle simgesi
+Yüklendikten sonra internet olmadan da çalışır.

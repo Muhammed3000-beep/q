@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Okul DEMO · Öğretmen Modülü</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b4f8a">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--mav:#1b4f8a;--koyu:#123761;--bg:#eef1f5;--line:#cfd8e3;--ink:#1d2b3a;--mut:#5d6f82;--kir:#c8102e;
+--var:#1f8a5b;--varbg:#e1f4ea;--yok:#c4372f;--gec:#a86a00}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 "Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+body::after{content:"DEMO";position:fixed;inset:0;display:grid;place-items:center;font:900 22vw/1 Arial,sans-serif;color:#c8102e;opacity:.045;transform:rotate(-24deg);pointer-events:none;z-index:9}
+header{background:var(--mav);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:4px solid var(--kir)}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain}
+.ph{font-size:10px;font-weight:700;color:var(--mut);text-align:center}
+header b{font-size:20px}header small{display:block;opacity:.85;font-size:12px}
+.badge{margin-left:auto;background:#ffd23f;color:#5a4300;font-weight:800;padding:4px 12px;border-radius:4px;letter-spacing:1px}
+.banner{background:#fff4c2;border-bottom:1px solid #e6cf6a;color:#5a4300;padding:7px 16px;font-size:13px}
+.wrap{display:flex;min-height:calc(100vh - 110px)}
+aside{width:215px;background:var(--koyu);flex:none;padding-top:6px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;border-left:4px solid transparent;color:#cfdcec;font:inherit;padding:12px 16px;cursor:pointer}
+aside button.on{background:var(--mav);color:#fff;border-left-color:var(--kir);font-weight:600}
+main{flex:1;padding:14px 18px;min-width:0}
+.bc{font-size:13px;color:var(--mut);margin-bottom:10px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:4px;margin-bottom:14px}
+.ph2{background:#e4ebf4;border-bottom:1px solid var(--line);padding:8px 12px;font-weight:700;color:var(--koyu)}
+.fil{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:12px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+select,input[type=date]{font:inherit;padding:7px 9px;border:1px solid #aebccb;border-radius:3px;background:#fff;color:var(--ink);min-width:150px}
+.btn{font:inherit;font-weight:600;padding:8px 14px;border-radius:3px;border:1px solid var(--mav);background:var(--mav);color:#fff;cursor:pointer}
+.sum{display:flex;gap:8px;padding:0 12px 12px;flex-wrap:wrap}
+.chip{padding:4px 12px;border-radius:3px;font-weight:600;font-size:13px;border:1px solid}
+.chip.var{background:var(--varbg);color:var(--var);border-color:var(--var)}.chip.yok{background:#fbe4e2;color:var(--yok);border-color:var(--yok)}.chip.gec{background:#fff0d1;color:var(--gec);border-color:var(--gec)}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--mav);color:#fff;text-align:left;padding:8px 10px;font-size:13px;white-space:nowrap}
+td{padding:5px 10px;border-bottom:1px solid #e3e9f0}
+tbody tr:nth-child(even){background:#f6f9fc}
+td.c,th.c{text-align:center}
+.st{min-width:88px;padding:7px 0;border-radius:3px;border:2px solid;font:inherit;font-weight:700;cursor:pointer;user-select:none}
+.st.var{background:var(--varbg);color:var(--var);border-color:var(--var)}
+.st.yok{background:var(--yok);color:#fff;border-color:var(--yok)}
+.st.gec{background:var(--gec);color:#fff;border-color:var(--gec)}
+td input{width:58px;padding:6px 2px;text-align:center;border:1px solid #aebccb;border-radius:3px;font:inherit}
+.low{color:var(--yok);font-weight:700}
+.hint{color:var(--mut);font-size:12px;padding:10px 12px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px}
+.st:focus-visible,.btn:focus-visible,aside button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(max-width:700px){.wrap{flex-direction:column}aside{width:auto;display:flex}aside button{text-align:center;border-left:0;border-bottom:4px solid transparent;padding:10px 6px;flex:1}aside button.on{border-bottom-color:var(--kir)}main{padding:10px}header b{font-size:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><img src="logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'LOGO'}))"></div>
+ <div><b>e-Okul</b><small>Öğretmen Modülü · Örnek Uygulama</small></div>
+ <span class="badge">DEMO</span>
+</header>
+<div class="banner"><b>DEMO SÜRÜM:</b> Bu uygulama yalnızca örnektir. Milli Eğitim Bakanlığı veya e-Okul ile resmî bir bağı yoktur; tüm öğrenci ve öğretmen bilgileri kurgusaldır.</div>
+<div class="wrap">
+ <aside><button id="t1" class="on">Devamsızlık İşlemleri</button><button id="t2">Not İşlemleri</button></aside>
+ <main>
+  <div class="bc" id="bc"></div>
+  <section id="v1">
+   <div class="panel"><div class="ph2">Sınıf ve Tarih Seçimi</div>
+    <div class="fil"><label>Sınıf<select id="cls1"></select></label><label>Tarih<input type="date" id="date"></label><button class="btn" id="allvar">Herkesi “Var” yap</button></div></div>
+   <div class="panel"><div class="ph2">Devamsızlık Listesi</div><div class="hint" style="padding-bottom:0">Kutuya her tıklayışta durum değişir: Var → Yok → Geç → Var. Kayıtlar bu cihazda otomatik saklanır.</div>
+    <div class="hint" style="padding:8px 12px 6px"></div><div class="sum" id="sum"></div><div class="sc" id="att"></div></div>
+  </section>
+  <section id="v2" hidden>
+   <div class="panel"><div class="ph2">Öğretmen ve Sınıf Seçimi</div>
+    <div class="fil"><label>Öğretmen / Ders<select id="tch"></select></label><label>Sınıf<select id="cls2"></select></label></div></div>
+   <div class="panel"><div class="ph2">Not Listesi</div><div class="sc" id="grd"></div><div class="hint">Notlar 0–100 arasında girilir; ortalama girilen notlardan otomatik hesaplanır.</div></div>
+  </section>
+ </main>
+</div>
+<footer>e-Okul DEMO · Resmî bir sistem değildir</footer>
+<script>
+const SINIF="ABCDEFGHIJKLM".split("");
+const AD=["Ahmet","Ayşe","Mehmet","Fatma","Mustafa","Zeynep","Ali","Elif","Hasan","Emine","Yusuf","Merve","Emir","Defne","Kerem","Ece","Burak","Selin","Can","Asya","Efe","Nehir","Arda","Ela","Berk","Azra","Mert","İrem","Deniz","Duru"];
+const SOY=["Yılmaz","Kaya","Demir","Şahin","Çelik","Yıldız","Yıldırım","Öztürk","Aydın","Özdemir","Arslan","Doğan","Kılıç","Aslan","Çetin","Kara","Koç","Kurt","Özkan","Şimşek","Polat","Korkmaz","Çakır","Erdoğan","Güneş","Aksoy","Tekin","Acar","Bulut","Taş"];
+const OGRT=[["Ayşe Demir","Türkçe"],["Murat Kaya","Matematik"],["Selma Yıldız","Fen Bilimleri"],["Hakan Arslan","Sosyal Bilgiler"],["Elif Şahin","İngilizce"],["Osman Çelik","Din Kültürü ve Ahlak Bilgisi"],["Pınar Aydın","Görsel Sanatlar"],["Kemal Özkan","Müzik"],["Burcu Koç","Beden Eğitimi ve Spor"],["Tolga Aksoy","Bilişim Teknolojileri"],["Gül Polat","Rehberlik ve Yönlendirme"]].map(([a,d])=>({a,d}));
+const $=id=>document.getElementById(id);
+const ogrenciler=c=>{const ci=SINIF.indexOf(c);return Array.from({length:30},(_,i)=>({no:1001+ci*30+i,ad:AD[(i+ci*5)%30]+" "+SOY[(i*7+ci*11)%30]}))};
+let D={att:{},grd:{}};
+try{D=JSON.parse(localStorage.getItem("sinifdefteri"))||D}catch(e){}
+const kaydet=()=>{try{localStorage.setItem("sinifdefteri",JSON.stringify(D))}catch(e){}};
+SINIF.forEach(c=>["cls1","cls2"].forEach(id=>$(id).add(new Option("5-"+c+" Sınıfı",c))));
+OGRT.forEach((o,i)=>$("tch").add(new Option(o.a+" — "+o.d,i)));
+$("date").value=new Date().toISOString().slice(0,10);
+const SIRA=["var","yok","gec"],ETK={var:"✓ Var",yok:"✕ Yok",gec:"⏱ Geç"};
+function ciz1(){
+ const c=$("cls1").value,k=c+"|"+$("date").value,m=D.att[k]||{},say={var:0,yok:0,gec:0};
+ const body=document.createElement("tbody");
+ ogrenciler(c).forEach((s,i)=>{
+  const d=m[s.no]||"var";say[d]++;
+  const r=body.insertRow();
+  r.innerHTML='<td class="c">'+(i+1)+'</td><td>'+s.no+'</td><td>'+s.ad+'</td><td class="c"></td>';
+  const b=document.createElement("button");b.className="st "+d;b.textContent=ETK[d];
+  b.onclick=()=>{
+   const n=SIRA[(SIRA.indexOf(m[s.no]||"var")+1)%3],mm=D.att[k]=D.att[k]||{};
+   if(n=="var")delete mm[s.no];else mm[s.no]=n;
+   kaydet();ciz1();
+  };
+  r.cells[3].append(b);
+ });
+ const t=document.createElement("table");t.innerHTML='<thead><tr><th class="c">Sıra</th><th>Okul No</th><th>Adı Soyadı</th><th class="c">Devamsızlık</th></tr></thead>';t.append(body);
+ $("att").replaceChildren(t);
+ $("sum").innerHTML='<span class="chip var">Var: '+say.var+'</span><span class="chip yok">Yok: '+say.yok+'</span><span class="chip gec">Geç: '+say.gec+'</span>';
+}
+$("allvar").onclick=()=>{delete D.att[$("cls1").value+"|"+$("date").value];kaydet();ciz1()};
+["cls1","date"].forEach(id=>$(id).onchange=ciz1);
+const ort=a=>{const v=a.filter(x=>x!=="").map(Number);return v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):""};
+function ciz2(){
+ const o=OGRT[$("tch").value],c=$("cls2").value,g=D.grd[o.d+"|"+c]=D.grd[o.d+"|"+c]||{};
+ const body=document.createElement("tbody");
+ ogrenciler(c).forEach((s,i)=>{
+  const n=g[s.no]=g[s.no]||["","",""],r=body.insertRow();
+  r.innerHTML='<td class="c">'+(i+1)+'</td><td>'+s.no+'</td><td>'+s.ad+'</td>';
+  const av=r.insertCell();av.className="c";
+  const yaz=()=>{const a=ort(n);av.textContent=a;av.className="c"+(a!==""&&a<50?" low":"")};
+  n.forEach((v,j)=>{
+   const td=r.insertCell(j+3),inp=document.createElement("input");td.className="c";
+   inp.type="number";inp.min=0;inp.max=100;inp.inputMode="numeric";inp.value=v;inp.setAttribute("aria-label",s.ad+" not "+(j+1));
+   inp.oninput=()=>{let x=inp.value;if(x!==""){x=Math.max(0,Math.min(100,Math.round(+x)));if(+inp.value!==x)inp.value=x}n[j]=x;yaz();kaydet()};
+   td.append(inp);
+  });
+  yaz();
+ });
+ const t=document.createElement("table");t.innerHTML='<thead><tr><th class="c">Sıra</th><th>Okul No</th><th>Adı Soyadı</th><th class="c">1. Yazılı</th><th class="c">2. Yazılı</th><th class="c">Sözlü</th><th class="c">Ort.</th></tr></thead>';t.append(body);
+ $("grd").replaceChildren(t);
+}
+["tch","cls2"].forEach(id=>$(id).onchange=ciz2);
+function sekme(n){
+ $("v1").hidden=n!=1;$("v2").hidden=n!=2;$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";
+ $("bc").textContent="Ana Sayfa › "+(n==1?"Devamsızlık İşlemleri":"Not İşlemleri");
+ n==1?ciz1():ciz2();
+}
+$("t1").onclick=()=>sekme(1);$("t2").onclick=()=>sekme(2);
+sekme(1);
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
