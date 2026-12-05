@@ -46,13 +46,16 @@ function updateSavedState() {
 }
 
 function checkSupport() {
-  const supported = window.isSecureContext && !!window.PublicKeyCredential && !!navigator.credentials;
+  const sharedGithubOrigin = location.hostname === "github.io" || location.hostname.endsWith(".github.io");
+  const supported = window.isSecureContext && !!window.PublicKeyCredential && !!navigator.credentials && !sharedGithubOrigin;
   $("secure-dot").classList.toggle("ready", supported);
-  $("support-status").textContent = !window.isSecureContext
-    ? "Güvenli HTTPS bağlantısı gerekli"
-    : supported
-      ? "WebAuthn kullanılabilir; iPhone'da Face ID ile test edilebilir"
-      : "Bu tarayıcı WebAuthn desteklemiyor";
+  $("support-status").textContent = sharedGithubOrigin
+    ? "GitHub Pages ortak alan adında Passkey kaydı güvenlik için kapalı"
+    : !window.isSecureContext
+      ? "Güvenli HTTPS bağlantısı gerekli"
+      : supported
+        ? "WebAuthn kullanılabilir; iPhone'da Face ID ile test edilebilir"
+        : "Bu tarayıcı WebAuthn desteklemiyor";
   $("register-passkey").disabled = !supported;
   $("device-name").textContent = /iPhone|iPad|iPod/i.test(navigator.userAgent)
     ? "Apple iPhone / iPad"
@@ -61,6 +64,10 @@ function checkSupport() {
 }
 
 async function registerPasskey() {
+  if (location.hostname === "github.io" || location.hostname.endsWith(".github.io")) {
+    showDialog("Ayrılmış alan adı gerekli", "GitHub Pages projeleri aynı kullanıcı alan adını paylaşabilir. Passkey kaydı için yalnızca PC KEY'e ayrılmış özel bir HTTPS alt alan adı kullanacağız.");
+    return;
+  }
   if (!window.isSecureContext || !window.PublicKeyCredential) {
     showDialog("HTTPS gerekli", "Passkey oluşturmak için HTTPS veya localhost üzerinde açmalısın.");
     return;
