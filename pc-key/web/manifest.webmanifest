@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "PC KEY — Secure Login",
+  "short_name": "PC KEY",
+  "description": "Pardus bilgisayarı için kişisel telefon doğrulama geliştirme uygulaması",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b101b",
+  "theme_color": "#101522",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
