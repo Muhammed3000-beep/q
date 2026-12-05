@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="PC KEY — Pardus için telefonla güvenli giriş geliştirme uygulaması">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <title>PC KEY</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">PK</div>
+        <div>
+          <div class="brand-name">PC KEY</div>
+          <div class="brand-subtitle">Pardus Secure Login</div>
+        </div>
+      </div>
+      <span class="build-tag">GELİŞTİRME</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">KİŞİSEL CİHAZ DOĞRULAMA</div>
+      <h1>Bilgisayarına<br><span>senin telefonunla</span> eriş.</h1>
+      <p>Bu uygulama iPhone'un Face ID / Passkey desteğini test eder. Bilgisayar kilidini açma entegrasyonu henüz etkin değildir.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">TELEFON GÜVENLİĞİ</div>
+          <h2>Bu iPhone'u tanıt</h2>
+        </div>
+        <span class="status-dot" id="secure-dot"></span>
+      </div>
+      <div class="device-row">
+        <div class="device-icon" aria-hidden="true">⌁</div>
+        <div class="device-copy">
+          <strong id="device-name">Apple cihazı</strong>
+          <span id="support-status">WebAuthn desteği kontrol ediliyor…</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="button button-primary" id="register-passkey" type="button">
+          <span aria-hidden="true">◈</span> Face ID / Passkey kaydet
+        </button>
+        <button class="button button-secondary" id="test-passkey" type="button" disabled>
+          Kayıtlı anahtarı test et
+        </button>
+      </div>
+      <button class="text-button" id="remove-local-record" type="button" hidden>Bu tarayıcıdaki test kaydını temizle</button>
+      <p class="microcopy" id="passkey-status" role="status" aria-live="polite">Henüz test kaydı yok.</p>
+    </section>
+
+    <section class="choice-grid" aria-label="Giriş seçenekleri">
+      <button class="choice-card" id="qr-choice" type="button">
+        <span class="choice-icon" aria-hidden="true">▦</span>
+        <strong>QR KOD</strong>
+        <span>Bilgisayardaki isteği onayla</span>
+        <em>Sunucu bağlantısı bekleniyor</em>
+      </button>
+      <button class="choice-card" id="password-choice" type="button">
+        <span class="choice-icon" aria-hidden="true">⌑</span>
+        <strong>ŞİFRE</strong>
+        <span>Normal Pardus parolası</span>
+        <em>LightDM tarafından yönetilir</em>
+      </button>
+    </section>
+
+    <section class="panel cloud-panel">
+      <div class="cloud-icon" aria-hidden="true">⇧</div>
+      <div class="cloud-copy">
+        <h2>Bulut Aktar</h2>
+        <p>Bulut doğrulama sunucusu henüz kurulmadı. Bu düğme şu anda veri aktarımı yapmaz.</p>
+      </div>
+      <button class="button button-secondary" id="cloud-transfer" type="button">Durumu gör</button>
+    </section>
+
+    <footer>
+      <span>PC KEY • Güvenli giriş geliştirmesi</span>
+      <span class="footer-status">Parolan değiştirilmez</span>
+    </footer>
+  </main>
+
+  <dialog id="info-dialog" class="dialog">
+    <div class="dialog-mark">PC KEY</div>
+    <h2 id="dialog-title">Bilgi</h2>
+    <p id="dialog-message"></p>
+    <button class="button button-primary" id="dialog-close" type="button">Tamam</button>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
