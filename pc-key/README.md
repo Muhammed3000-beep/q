@@ -5,6 +5,8 @@ Pardus XFCE / LightDM + iPhone 11 için kişisel telefonla oturum açma projesi.
 > **Durum: geliştirme iskeleti. Henüz bilgisayar kilidini açmaz.**
 > Kurulu LightDM/Pardus Greeter ayarları değiştirilmez. Ana parola girişi korunur.
 
+> **Depo notu:** Bu proje şu anda kullanıcının mevcut `q` deposunda ayrı `pc-key-development` dalındadır. Depo herkese açık olduğundan buraya parola, token, özel anahtar, kişisel QR veya cihaz kimliği koymayın. Passkey kaydı GitHub Pages'in ortak `github.io` alan adında güvenlik nedeniyle kapatılmıştır.
+
 ## Bu dalda bulunanlar
 
 - `web/`: iPhone Safari'de Ana Ekran'a eklenebilen PWA arayüzü.
